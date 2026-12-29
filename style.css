@@ -39,7 +39,7 @@ body {
 }
 
 .panel {
-  width: min(760px, 100%);
+  width: min(940px, 100%);
   max-height: 94vh;
   overflow-y: auto;
   background: linear-gradient(160deg, rgba(20, 32, 52, 0.96), rgba(11, 20, 34, 0.97));
@@ -106,8 +106,8 @@ body {
 
 .car-choices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   margin-bottom: 18px;
 }
 
@@ -152,6 +152,10 @@ body {
 
 .car-name-blue {
   color: #5bc0ff;
+}
+
+.car-name-green {
+  color: #4ade80;
 }
 
 .car-desc {
@@ -247,6 +251,11 @@ body {
 
 .prog-blue {
   background: #38bdf8;
+  z-index: 1;
+}
+
+.prog-green {
+  background: #22c55e;
   z-index: 1;
 }
 

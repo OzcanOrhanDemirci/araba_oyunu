@@ -33,7 +33,8 @@ const CAR_PHYSICS = {
 
 const CAR_META = {
   red: { id: "red", name: "Kırmızı", color: "#ef4444" },
-  blue: { id: "blue", name: "Mavi", color: "#38bdf8" }
+  blue: { id: "blue", name: "Mavi", color: "#38bdf8" },
+  green: { id: "green", name: "Yeşil", color: "#22c55e" }
 };
 
 const SURFACE_LABELS = {
@@ -54,6 +55,7 @@ const playerNameInput = document.getElementById("player-name");
 const carChoiceButtons = document.querySelectorAll(".car-card");
 const previewRedCanvas = document.getElementById("preview-red");
 const previewBlueCanvas = document.getElementById("preview-blue");
+const previewGreenCanvas = document.getElementById("preview-green");
 
 const hud = document.getElementById("hud");
 const hudPos = document.getElementById("hud-pos");
@@ -779,8 +781,10 @@ function drawCar(targetCtx, type, cx, bottomY, width, steer, braking) {
 
   if (type === "red") {
     drawRedSupercar(targetCtx, width, height, braking);
-  } else {
+  } else if (type === "blue") {
     drawBlueClassic(targetCtx, width, height, braking);
+  } else {
+    drawGreenRally(targetCtx, width, height, braking);
   }
   targetCtx.restore();
 }
@@ -936,6 +940,86 @@ function drawBlueClassic(c, w, h, braking) {
   c.fillRect(-w * 0.09, -h * 0.42, w * 0.18, h * 0.12);
 }
 
+function drawGreenRally(c, w, h, braking) {
+  // Ground shadow
+  c.fillStyle = "rgba(0, 0, 0, 0.4)";
+  c.beginPath();
+  c.ellipse(0, -h * 0.02, w * 0.5, h * 0.11, 0, 0, Math.PI * 2);
+  c.fill();
+
+  // Wide rally tires + mudflaps
+  c.fillStyle = "#111827";
+  c.fillRect(-w * 0.47, -h * 0.34, w * 0.16, h * 0.34);
+  c.fillRect(w * 0.31, -h * 0.34, w * 0.16, h * 0.34);
+  c.fillStyle = "#dc2626";
+  c.fillRect(-w * 0.46, -h * 0.14, w * 0.14, h * 0.08);
+  c.fillRect(w * 0.32, -h * 0.14, w * 0.14, h * 0.08);
+
+  // Muscular rally coupe body
+  c.fillStyle = "#16a34a";
+  c.beginPath();
+  c.moveTo(-w * 0.46, -h * 0.18);
+  c.lineTo(-w * 0.42, -h * 0.56);
+  c.lineTo(-w * 0.27, -h * 0.62);
+  c.lineTo(w * 0.27, -h * 0.62);
+  c.lineTo(w * 0.42, -h * 0.56);
+  c.lineTo(w * 0.46, -h * 0.18);
+  c.closePath();
+  c.fill();
+
+  // Twin white racing stripes on trunk
+  c.fillStyle = "#f8fafc";
+  c.fillRect(-w * 0.09, -h * 0.61, w * 0.06, h * 0.41);
+  c.fillRect(w * 0.03, -h * 0.61, w * 0.06, h * 0.41);
+
+  // Cabin + rear window
+  c.fillStyle = "#14532d";
+  c.beginPath();
+  c.moveTo(-w * 0.3, -h * 0.61);
+  c.lineTo(-w * 0.22, -h * 0.9);
+  c.lineTo(w * 0.22, -h * 0.9);
+  c.lineTo(w * 0.3, -h * 0.61);
+  c.closePath();
+  c.fill();
+
+  c.fillStyle = "#1e293b";
+  c.beginPath();
+  c.moveTo(-w * 0.22, -h * 0.64);
+  c.lineTo(-w * 0.16, -h * 0.85);
+  c.lineTo(w * 0.16, -h * 0.85);
+  c.lineTo(w * 0.22, -h * 0.64);
+  c.closePath();
+  c.fill();
+
+  // Rally roof scoop
+  c.fillStyle = "#4ade80";
+  c.fillRect(-w * 0.06, -h * 0.95, w * 0.12, h * 0.06);
+
+  // Rear rally wing
+  c.fillStyle = "#0f172a";
+  c.fillRect(-w * 0.32, -h * 0.72, w * 0.04, h * 0.14);
+  c.fillRect(w * 0.28, -h * 0.72, w * 0.04, h * 0.14);
+  c.fillStyle = "#22c55e";
+  c.fillRect(-w * 0.38, -h * 0.76, w * 0.76, h * 0.07);
+
+  // Rear bumper + exhaust
+  c.fillStyle = "#1e293b";
+  c.fillRect(-w * 0.44, -h * 0.22, w * 0.88, h * 0.09);
+  c.fillStyle = "#cbd5e1";
+  c.beginPath();
+  c.arc(w * 0.26, -h * 0.14, w * 0.036, 0, Math.PI * 2);
+  c.fill();
+
+  // Glowing rally tail lights
+  c.save();
+  c.shadowColor = "#ef4444";
+  c.shadowBlur = braking ? 16 : 8;
+  c.fillStyle = braking ? "#fca5a5" : "#ef4444";
+  c.fillRect(-w * 0.4, -h * 0.46, w * 0.15, h * 0.11);
+  c.fillRect(w * 0.25, -h * 0.46, w * 0.15, h * 0.11);
+  c.restore();
+}
+
 function renderCarPreviews() {
   const redCtx = previewRedCanvas.getContext("2d");
   redCtx.clearRect(0, 0, previewRedCanvas.width, previewRedCanvas.height);
@@ -944,6 +1028,10 @@ function renderCarPreviews() {
   const blueCtx = previewBlueCanvas.getContext("2d");
   blueCtx.clearRect(0, 0, previewBlueCanvas.width, previewBlueCanvas.height);
   drawCar(blueCtx, "blue", previewBlueCanvas.width / 2, previewBlueCanvas.height * 0.86, 220, 0, false);
+
+  const greenCtx = previewGreenCanvas.getContext("2d");
+  greenCtx.clearRect(0, 0, previewGreenCanvas.width, previewGreenCanvas.height);
+  drawCar(greenCtx, "green", previewGreenCanvas.width / 2, previewGreenCanvas.height * 0.86, 220, 0, false);
 }
 
 function renderScene() {
@@ -1137,7 +1225,8 @@ function renderScoreboard(entries) {
 
 function startRace(chosenCar) {
   playerCarType = chosenCar;
-  opponentCarType = chosenCar === "red" ? "blue" : "red";
+  const remainingCars = Object.keys(CAR_META).filter((id) => id !== chosenCar);
+  opponentCarType = remainingCars[Math.floor(Math.random() * remainingCars.length)];
   playerName = (playerNameInput.value || "").trim() || "Yarışçı";
 
   buildTrack();
@@ -1149,8 +1238,8 @@ function startRace(chosenCar) {
   player = createCarState(playerCarType, -0.36);
   opponent = createCarState(opponentCarType, 0.36);
 
-  progPlayer.className = `prog-car ${playerCarType === "red" ? "prog-red" : "prog-blue"}`;
-  progOpponent.className = `prog-car ${opponentCarType === "red" ? "prog-red" : "prog-blue"}`;
+  progPlayer.className = `prog-car prog-${playerCarType}`;
+  progOpponent.className = `prog-car prog-${opponentCarType}`;
 
   startScreen.classList.add("hidden");
   finishScreen.classList.add("hidden");
@@ -1347,7 +1436,7 @@ window.addEventListener("keyup", (e) => handleKeyChange(e, false));
 carChoiceButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const chosen = btn.dataset.car;
-    if (chosen === "red" || chosen === "blue") {
+    if (chosen === "red" || chosen === "blue" || chosen === "green") {
       startRace(chosen);
     }
   });
