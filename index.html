@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahil Yarışı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Sahil Yarışı oyun alanı"></canvas>
+
+  <!-- Start Screen Overlay -->
+  <div id="start-screen" class="overlay">
+    <div class="panel start-panel">
+      <h1 class="game-title">SAHİL YARIŞI</h1>
+      <p class="subtitle">Arabanı seç, rakibini geç, sahile ilk ulaşan sen ol!</p>
+
+      <div class="name-row">
+        <label for="player-name">Yarışçı Adı</label>
+        <input id="player-name" type="text" maxlength="18" placeholder="Adını yaz..." autocomplete="off">
+      </div>
+
+      <p class="choose-hint">Başlamak için bir arabaya tıkla:</p>
+
+      <div class="car-choices">
+        <button type="button" class="car-card" data-car="red">
+          <canvas id="preview-red" width="320" height="190"></canvas>
+          <span class="car-name car-name-red">Kırmızı</span>
+          <span class="car-desc">Modern Süper Spor</span>
+        </button>
+
+        <button type="button" class="car-card" data-car="blue">
+          <canvas id="preview-blue" width="320" height="190"></canvas>
+          <span class="car-name car-name-blue">Mavi</span>
+          <span class="car-desc">1960'lar Klasik</span>
+        </button>
+      </div>
+
+      <div class="controls-legend">
+        <span><strong>Yön Tuşları</strong> veya <strong>W A S D</strong>: Sürüş</span>
+        <span><strong>P</strong>: Duraklat</span>
+        <span><strong>R</strong>: Yeniden Başlat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Race HUD -->
+  <div id="hud" class="hud hidden" aria-hidden="true">
+    <div class="hud-top">
+      <div class="hud-box">
+        <span class="hud-label">SIRA</span>
+        <span id="hud-pos" class="hud-value">1.</span>
+      </div>
+
+      <div class="progress-wrap" aria-label="Yarış ilerlemesi">
+        <div class="progress-track">
+          <div id="prog-opponent" class="prog-car prog-blue" title="Rakip"></div>
+          <div id="prog-player" class="prog-car prog-red" title="Sen"></div>
+          <div class="prog-finish" title="Sahil"></div>
+        </div>
+        <div class="progress-labels">
+          <span>Orman</span>
+          <span>Beton</span>
+          <span>Toprak</span>
+          <span>Asfalt</span>
+          <span>Sahil</span>
+        </div>
+      </div>
+
+      <div class="hud-box">
+        <span class="hud-label">SÜRE</span>
+        <span id="hud-time" class="hud-value">00:00.00</span>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="speed-box">
+        <span id="hud-speed" class="speed-num">0</span>
+        <span class="speed-unit">km/h</span>
+      </div>
+      <div id="hud-surface" class="surface-badge">Toprak Yol</div>
+    </div>
+  </div>
+
+  <!-- Countdown Overlay -->
+  <div id="countdown-overlay" class="countdown hidden">
+    <span id="countdown-text" class="countdown-text">3</span>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="panel pause-panel">
+      <h2>DURAKLATILDI</h2>
+      <p>Devam etmek için <strong>P</strong> tuşuna bas.</p>
+      <div class="pause-actions">
+        <button type="button" id="btn-resume" class="btn btn-primary">Devam Et</button>
+        <button type="button" id="btn-restart-pause" class="btn btn-secondary">Yeniden Başlat (R)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finish Screen Overlay -->
+  <div id="finish-screen" class="overlay hidden">
+    <div class="panel finish-panel">
+      <h2 id="finish-title" class="finish-title">KAZANDIN!</h2>
+      <p id="finish-summary" class="finish-summary"></p>
+
+      <div class="scoreboard-wrap">
+        <div class="scoreboard-header">
+          <h3>En İyi 10 Süre</h3>
+          <button type="button" id="btn-clear-scores" class="btn btn-danger-outline">Listeyi Temizle</button>
+        </div>
+        <table class="scoreboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>İsim</th>
+              <th>Araba</th>
+              <th>Süre</th>
+              <th>Sonuç</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboard-body"></tbody>
+        </table>
+      </div>
+
+      <div class="finish-actions">
+        <button type="button" id="btn-race-again" class="btn btn-primary">Tekrar Yarış</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Clearing Scoreboard -->
+  <dialog id="clear-dialog" aria-labelledby="clear-dialog-title">
+    <h1 id="clear-dialog-title" class="dialog-title">Skor tablosu temizlensin mi?</h1>
+    <p class="dialog-text">Kayıtlı tüm yarış süreleri kalıcı olarak silinecek.</p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Vazgeç</button>
+      <button type="submit" value="confirm" class="btn btn-danger">Evet, Temizle</button>
+    </form>
+  </dialog>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
