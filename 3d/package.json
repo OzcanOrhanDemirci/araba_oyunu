@@ -1,0 +1,8 @@
+{
+  "name": "gece-yarisi-3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild main.js --bundle --minify --format=iife --legal-comments=eof --outfile=oyun.js" },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "^0.27.0" }
+}
